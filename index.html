@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission Form</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #72d8d0, #aebfe8);
+        }
+
+        .form-box {
+            width: 575px;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        h1 {
+            text-align: center;
+            color: #6420a5;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #064a9b;
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 17px 15px;
+            margin-bottom: 20px;
+            border: 2px solid #4da3ff;
+            border-radius: 13px;
+            font-size: 18px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #6420a5;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 3px;
+            border: none;
+            border-radius: 13px;
+            background: #2f09c8;
+            color: white;
+            font-size: 23px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #f4512b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-box">
+
+        <h1>Submission Form</h1>
+
+        <form onsubmit="submitForm(event)">
+
+            <label>Name</label>
+            <input type="text" id="name" placeholder="Enter Your Name">
+
+            <label>Age</label>
+            <input type="number" id="age" placeholder="Enter Your Age">
+
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Enter Your Email">
+
+            <button type="submit">Submit</button>
+
+        </form>
+
+    </div>
+
+    <script>
+        function submitForm(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let age = document.getElementById("age").value;
+            let email = document.getElementById("email").value;
+
+            if (name === "" || age === "" || email === "") {
+                alert(name + ", please fill all the fields!");
+            } else {
+                alert(name + ", your form has been submitted successfully!");
+            }
+        }
+    </script>
+
+</body>
+</html>
